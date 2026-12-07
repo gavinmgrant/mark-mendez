@@ -55,6 +55,9 @@ export function SanityImage({
     alt: alt ?? asset.alt ?? "Image",
     "aria-label": alt ?? asset.alt ?? "Image",
     src: url,
+    // Forwarded to the Sanity loader (see lib/sanity/image-loader.ts), which
+    // rewrites `w`/`q` on `src` for each srcset width.
+    quality: highFidelity ? 100 : quality,
     className: cn(className),
     sizes: highFidelity
       ? "100vw"

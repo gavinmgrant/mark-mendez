@@ -11,13 +11,10 @@ const nextConfig: NextConfig = {
     fetches: {},
   },
   images: {
-    minimumCacheTTL: 31536000,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
-    ],
+    // Resize via Sanity's image CDN instead of Vercel's optimizer, so images
+    // aren't transformed twice and don't count as Vercel Image Transformations.
+    loader: "custom",
+    loaderFile: "./src/lib/sanity/image-loader.ts",
   },
   async redirects() {
     return [
